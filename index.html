@@ -6,34 +6,30 @@
 <title>CN Practical Guide – Step by Step</title>
 <meta name="claude:search" content="Step-by-step practical exam guide for the Lab on Computer Networks course, Slips 1 to 25. Each slip shows what to do first, next and finally, with Cisco Packet Tracer and Wireshark steps, router commands and tick boxes. Looks like an exam checklist, one slip at a time.">
 <style>
-:root{--bg:#fafaf7;--fg:#1d1d1b;--mut:#6b6b66;--card:#fff;--bd:#dcdcd4;--ac:#0b6e4f;--code:#f0f0ea}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--fg:#ececE6;--mut:#a0a09a;--card:#1f1f1d;--bd:#34342f;--ac:#4cc79b;--code:#12120f}}
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:#fff;color:#000;font:16px/1.6 Arial,Helvetica,sans-serif}
 main{max-width:760px;margin:0 auto;padding:16px}
 h1{font-size:1.3rem;margin:.2rem 0}
-.sub{color:var(--mut);font-size:.9rem;margin-bottom:12px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px}
-.chips a{padding:5px 10px;border:1px solid var(--bd);border-radius:999px;text-decoration:none;color:var(--fg);font-size:.85rem;background:var(--card)}
-.chips a.on{background:var(--ac);color:#fff;border-color:var(--ac)}
-.order{background:var(--card);border:1px solid var(--ac);border-radius:12px;padding:10px 14px;margin:8px 0}
-.order b{color:var(--ac)}
-.task{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;margin:16px 0}
+.sub{font-size:.9rem;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0 16px}
+.chips a{min-width:34px;padding:5px 0;text-align:center;border:1px solid #000;text-decoration:none;color:#000;font-size:.85rem}
+.chips a.on{background:#000;color:#fff}
+.order,.tip{margin:8px 0;font-size:.9rem}
+.task{border-top:2px solid #000;padding-top:12px;margin:24px 0}
 .task h3{margin:0 0 4px;font-size:1.05rem}
-.m{color:var(--ac);font-weight:600;font-size:.85rem}
-.q{color:var(--mut);font-size:.9rem;margin:0 0 8px}
-.step{display:flex;gap:10px;padding:9px 0;border-top:1px dashed var(--bd)}
+.m{font-weight:400;font-size:.85rem}
+.step{display:flex;gap:8px;padding:9px 0;border-top:1px solid #000}
 .step:first-of-type{border-top:0}
-.num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ac);color:#fff;text-align:center;line-height:28px;font-size:.85rem;font-weight:700}
-.step.done{opacity:.5}.step.done .txt{text-decoration:line-through}
+.num{flex:none;width:26px;font-weight:700}
+.num::after{content:"."}
+.step.done .txt{text-decoration:line-through}
 .body{flex:1;min-width:0}
-.lab{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--ac);font-weight:700}
-.chk{flex:none;width:20px;height:20px;margin-top:4px;accent-color:var(--ac)}
-code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.88em}
-pre{background:var(--code);padding:10px;border-radius:8px;overflow-x:auto;font-size:.82rem;margin:6px 0 0}
+.lab{font-size:.75rem;text-transform:uppercase;font-weight:700}
+.chk{flex:none;width:20px;height:20px;margin-top:4px;accent-color:#000}
+code{font-size:.9em;font-weight:700}
+pre{border:1px solid #000;padding:10px;overflow-x:auto;font-size:.82rem;margin:6px 0 0}
 .nav{display:flex;justify-content:space-between;margin:16px 0}
-button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--fg);cursor:pointer}
-.tip{border-left:3px solid var(--ac);padding:6px 10px;margin:8px 0;font-size:.9rem;color:var(--mut)}
+button{font:inherit;padding:8px 16px;border:1px solid #000;background:#fff;color:#000;cursor:pointer}
 </style>
 </head>
 <body>
