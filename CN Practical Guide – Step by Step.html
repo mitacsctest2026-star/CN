@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CN Practical Guide – Step by Step</title>
+<meta name="claude:search" content="Step-by-step practical exam guide for the Lab on Computer Networks course, Slips 1 to 25. Each slip shows what to do first, next and finally, with Cisco Packet Tracer and Wireshark steps, router commands and tick boxes. Looks like an exam checklist, one slip at a time.">
+<style>
+:root{--bg:#fafaf7;--fg:#1d1d1b;--mut:#6b6b66;--card:#fff;--bd:#dcdcd4;--ac:#0b6e4f;--code:#f0f0ea}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--fg:#ececE6;--mut:#a0a09a;--card:#1f1f1d;--bd:#34342f;--ac:#4cc79b;--code:#12120f}}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.3rem;margin:.2rem 0}
+.sub{color:var(--mut);font-size:.9rem;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px}
+.chips a{padding:5px 10px;border:1px solid var(--bd);border-radius:999px;text-decoration:none;color:var(--fg);font-size:.85rem;background:var(--card)}
+.chips a.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.order{background:var(--card);border:1px solid var(--ac);border-radius:12px;padding:10px 14px;margin:8px 0}
+.order b{color:var(--ac)}
+.task{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;margin:16px 0}
+.task h3{margin:0 0 4px;font-size:1.05rem}
+.m{color:var(--ac);font-weight:600;font-size:.85rem}
+.q{color:var(--mut);font-size:.9rem;margin:0 0 8px}
+.step{display:flex;gap:10px;padding:9px 0;border-top:1px dashed var(--bd)}
+.step:first-of-type{border-top:0}
+.num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ac);color:#fff;text-align:center;line-height:28px;font-size:.85rem;font-weight:700}
+.step.done{opacity:.5}.step.done .txt{text-decoration:line-through}
+.body{flex:1;min-width:0}
+.lab{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--ac);font-weight:700}
+.chk{flex:none;width:20px;height:20px;margin-top:4px;accent-color:var(--ac)}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.88em}
+pre{background:var(--code);padding:10px;border-radius:8px;overflow-x:auto;font-size:.82rem;margin:6px 0 0}
+.nav{display:flex;justify-content:space-between;margin:16px 0}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--fg);cursor:pointer}
+.tip{border-left:3px solid var(--ac);padding:6px 10px;margin:8px 0;font-size:.9rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<main>
+<h1>Lab on Computer Networks – Step by Step</h1>
+<div class="sub">Course 2508MJCP103 · Choose your slip. Do the steps in order: First → Next → Finally. Tick each step when done.</div>
+<div class="tip"><b>Remember:</b> Packet Tracer (PT) work is done inside PT. <b>Wireshark</b> does not run inside PT; use it on the real PC/laptop. Take a screenshot after every Finally step and save your file.</div>
+<div class="chips" id="chips"></div>
+<div id="out"></div>
+<div class="nav"><button id="prev">← Previous slip</button><button id="next">Next slip →</button></div>
+</main>
+<script>
+const R={
+A:{n:"Identify devices and place them in Packet Tracer",s:[
+"Open Packet Tracer. Look at the bottom-left corner: there is a row of small icons (router, switch, PC, etc.). This is the device box. How to place any device: (1) click an icon, (2) a list appears next to it, (3) click the device name, (4) click once on the big white area to drop it there.",
+"ROUTER. Click the first icon (Network Devices) → choose Routers → click `2911` → click on the white area. In simple words: a router is the post office of networks. It sends data from one network to another network (for example from your college network to the internet).",
+"SWITCH. Network Devices icon → Switches → click `2960` → click on the white area. In simple words: a switch is a smart extension board for computers. It connects many PCs in one room/lab and sends data only to the PC that needs it.",
+"HUB. Network Devices icon → Hubs → click `Generic` (Hub-PT) → click on the white area. In simple words: a hub is a loudspeaker. Whatever comes in is sent to ALL connected PCs. It is old and slow.",
+"WIRELESS ROUTER. Network Devices icon → Wireless Devices → click `WRT300N` → click on the white area. In simple words: it is your home Wi‑Fi box. It gives Wi‑Fi to mobiles and laptops.",
+"SERVER. Click the End Devices icon (small PC picture) → click `Server-PT` → click on the white area. In simple words: a server is a big computer that gives services to others, like websites, email and IP addresses.",
+"Only if your slip asks for them. FIREWALL: Network Devices icon → Security → `ASA 5505`. MODEM: Network Devices icon → WAN Emulation → `DSL Modem` or `Cable Modem`. In simple words: a firewall is a security guard that allows or blocks data; a modem connects your network to the internet company.",
+"Give names to the devices: click the small text under a device, type a name like `Router`, `Switch`, `Hub`, `Server`, press Enter. Now press Windows + Shift + S and take a screenshot of the full screen with all devices.",
+"Now write the functions in your answer sheet, one line for each device, in this table form:",
+{c:"Device           | Function (write this)\nRouter           | Connects different networks and sends data using IP address.\nSwitch           | Connects PCs in a LAN and sends data only to the correct PC using MAC address.\nHub              | Sends incoming data to all ports. No intelligence.\nWireless Router  | Gives Wi-Fi; works as router + switch + access point.\nServer           | Gives services like web, email, DNS, DHCP.\nFirewall         | Blocks or allows traffic using security rules.\nModem            | Connects the network to the internet service provider."},
+"Finally, check: all devices are visible, names are written, screenshot is saved, and the function table is written. You are done with this question."]},
+B:{n:"ipconfig, ping, tracert, arp on a PC",s:[
+"Build 2 PCs + switch (as in the LAN task) with IPs 192.168.1.1 and 192.168.1.2.",
+"Click PC1 → Desktop → Command Prompt.",
+"Type `ipconfig` (then `ipconfig /all`). Output: IP address, subnet mask, default gateway, MAC address of this PC.",
+"Type `ping 192.168.1.2`. Output: 4 replies “Reply from … bytes=32 time TTL=128”, 0% loss = host reachable. The first packet may time out while ARP resolves.",
+"Type `tracert 192.168.1.2`. Output: each hop on the path; in one LAN there is only 1 hop (the destination).",
+"Type `arp -a`. Output: ARP table with IP address → MAC address (type dynamic).",
+"Type `arp -d` to clear the cache, then `arp -a` again: table is empty. Ping again to refill it.",
+"Screenshot each output and write one line explaining it."]},
+C:{n:"LAN of two PCs using a switch",s:[
+"Place 2 PCs (End Devices → PC) and 1 Switch `2960`.",
+"Choose Connections → `Copper Straight-Through` cable. Connect PC1 FastEthernet0 → Switch Fa0/1, then PC2 FastEthernet0 → Switch Fa0/2.",
+"Wait until the link lights turn green.",
+"PC1 → Desktop → IP Configuration → Static: IP `192.168.1.1`, Mask `255.255.255.0`.",
+"PC2 → IP Configuration: IP `192.168.1.2`, Mask `255.255.255.0`.",
+"PC1 → Desktop → Command Prompt: `ping 192.168.1.2`. Expect 4 replies, 0% loss.",
+"Screenshot the topology and the ping result. Optional: Simulation mode to show the packet path."]},
+D:{n:"Wireshark: capture HTTP and identify layers / OSI headers",s:[
+"Open Wireshark on the real PC. Double-click the active interface (Wi‑Fi/Ethernet) to start capturing.",
+"In the filter bar type `http` and press Enter.",
+"Open a browser and visit a plain-HTTP site such as `http://neverssl.com` (HTTPS will not show as HTTP).",
+"Stop the capture (red square). Click a `GET / HTTP/1.1` packet.",
+"In the middle pane expand each header: Frame → Physical layer info; Ethernet II → Data Link (MAC addresses).",
+"Internet Protocol v4 → Network (source/destination IP, TTL); Transmission Control Protocol → Transport (ports, seq/ack, flags).",
+"Hypertext Transfer Protocol → Application (GET, Host, User-Agent). Session and Presentation are merged into Application in TCP/IP.",
+"Screenshot the expanded packet and save: File → Save (.pcapng)."]},
+E:{n:"Two routers with static routes",s:[
+"Place 2 routers (2911), 2 switches (2960), 2 PCs. Connect PC0–Switch0–Router0 (Gi0/0) and PC1–Switch1–Router1 (Gi0/0).",
+"Link Router0 Gi0/1 ↔ Router1 Gi0/1 using a Copper Cross-Over cable.",
+"Plan: LAN1 `192.168.1.0/24`, LAN2 `192.168.2.0/24`, router link `10.0.0.0/30`.",
+"Router0 → CLI tab, type:",
+{c:"enable\nconf t\ninterface g0/0\nip address 192.168.1.1 255.255.255.0\nno shutdown\ninterface g0/1\nip address 10.0.0.1 255.255.255.252\nno shutdown\nexit\nip route 192.168.2.0 255.255.255.0 10.0.0.2\nend\nwrite memory"},
+"Router1 → CLI tab, type:",
+{c:"enable\nconf t\ninterface g0/0\nip address 192.168.2.1 255.255.255.0\nno shutdown\ninterface g0/1\nip address 10.0.0.2 255.255.255.252\nno shutdown\nexit\nip route 192.168.1.0 255.255.255.0 10.0.0.1\nend\nwrite memory"},
+"PC0: IP 192.168.1.10, mask 255.255.255.0, gateway `192.168.1.1`. PC1: IP 192.168.2.10, mask 255.255.255.0, gateway `192.168.2.1`.",
+"Verify: `show ip route` (lines starting with S), then `ping 192.168.2.10` from PC0. Screenshot."]},
+F:{n:"WLAN with wireless router (2 laptops/PCs)",s:[
+"Place a Wireless Router `WRT300N` and 2 Laptops (End Devices → Laptop).",
+"Change the laptop card: click laptop → Physical tab → power off → drag out the wired module → drag in `WPC300N` (wireless) → power on. (For PCs use `PT-HOST-NM-1W`.)",
+"Click the wireless router → GUI → Wireless: set SSID e.g. `MITWLAN`; Wireless Security: WPA2‑Personal, passphrase e.g. `mit12345`; Save Settings.",
+"Laptop0 → Desktop → PC Wireless → Connect tab → Refresh → select `MITWLAN` → Connect → enter the passphrase.",
+"Repeat the same connection on Laptop1.",
+"Check IP: Command Prompt → `ipconfig` (the router gives 192.168.0.x by DHCP).",
+"Test: from Laptop0 `ping` Laptop1’s IP. Expect replies. Screenshot."]},
+G:{n:"SMTP & POP3 email server",s:[
+"Place Server-PT, 2 PCs, 1 switch; connect with straight-through cables.",
+"Set IPs (mask 255.255.255.0): Server `192.168.1.10`, PC1 `192.168.1.1`, PC2 `192.168.1.2`.",
+"Server → Services → EMAIL: SMTP Service ON, POP3 Service ON. Domain Name `mit.com` → Set.",
+"Add users: `user1` / `1234` and `user2` / `1234` (click +).",
+"PC1 → Desktop → Email → Configure Mail: name, Email `user1@mit.com`, Incoming and Outgoing server `192.168.1.10`, User `user1`, Password `1234` → Save.",
+"PC2: configure the same way with `user2@mit.com`.",
+"PC1 → Compose: To `user2@mit.com`, subject, body → Send.",
+"PC2 → Receive. The mail appears. Screenshot."]},
+H:{n:"Wireshark: capture and analyze ARP",s:[
+"Open an admin Command Prompt on the real PC and clear the ARP cache: `arp -d *`.",
+"Start the Wireshark capture on the active interface; filter `arp`.",
+"Ping an unused IP in your subnet, e.g. `ping 192.168.1.250` (use your own subnet). Your PC broadcasts an ARP request.",
+"Stop the capture. Open the ARP request and note: Ethernet destination `ff:ff:ff:ff:ff:ff`; Opcode `request (1)`; sender MAC/IP = your PC; target MAC `00:00:00:00:00:00`; info “Who has 192.168.1.250? Tell …”.",
+"An unknown host gives no reply. Ping a live host (your router) to also see Opcode `reply (2)` with its MAC.",
+"Screenshot and save the capture."]},
+I:{n:"Web server configuration",s:[
+"Place Server-PT, PC, switch; connect with straight-through cables.",
+"Correct IP: Server → Desktop → IP Configuration `192.168.1.10` / 255.255.255.0. PC `192.168.1.1` / 255.255.255.0.",
+"Enable HTTP: Server → Services → HTTP → HTTP ON. Optionally edit `index.html` (Edit) to your own message.",
+"Browser access: PC → Desktop → Web Browser → type `http://192.168.1.10` → Go. The page loads. Screenshot."]},
+J:{n:"DHCP on a Server device",s:[
+"Setup: place Server-PT, switch, 2 PCs; connect with straight-through cables.",
+"Give the server a static IP: `192.168.1.10`, mask 255.255.255.0, gateway 192.168.1.1.",
+"Server → Services → DHCP. Pool name `serverPool`, Default Gateway `192.168.1.1`, DNS `192.168.1.10`, Start IP `192.168.1.100`, Mask 255.255.255.0, Max users 50 → Save.",
+"Activation: set the DHCP Service to ON.",
+"Automatic allocation: PC1 and PC2 → Desktop → IP Configuration → select `DHCP`. Wait for “DHCP request successful”.",
+"Verify with `ipconfig` on each PC: they get 192.168.1.100 and .101. Screenshot."]},
+J2:{n:"DHCP pool on a router",s:[
+"Place router, switch, 2 PCs; connect Router Gi0/0 ↔ Switch ↔ PCs.",
+"Router → CLI, type:",
+{c:"enable\nconf t\ninterface g0/0\nip address 192.168.1.1 255.255.255.0\nno shutdown\nexit\nip dhcp excluded-address 192.168.1.1 192.168.1.9\nip dhcp pool LAN\nnetwork 192.168.1.0 255.255.255.0\ndefault-router 192.168.1.1\ndns-server 8.8.8.8\nend\nwrite memory"},
+"Both PCs: Desktop → IP Configuration → `DHCP`.",
+"Verify: `ipconfig` on the PCs and `show ip dhcp binding` on the router. Ping between PCs. Screenshot."]},
+KS:{n:"Star topology (1 switch + 4 PCs)",s:[
+"Place 1 switch 2960 in the center and 4 PCs around it.",
+"Use Copper Straight-Through cables: PC → Switch Fa0/1 to Fa0/4.",
+"Assign IPs (mask 255.255.255.0): PC0 192.168.1.1, PC1 .2, PC2 .3, PC3 .4.",
+"Test: ping from PC0 to the other three PCs. Screenshot."]},
+KB:{n:"Bus topology",s:[
+"PT has no pure coaxial bus, so build it as a line: Hub1 — Hub2 — Hub3 connected end to end (Copper Cross-Over).",
+"Attach one PC to each hub (3–4 PCs total).",
+"Assign IPs 192.168.1.1–.4 / 255.255.255.0.",
+"Ping every PC from the first PC. Say that the connected backbone line is the shared “bus”. Screenshot."]},
+KR:{n:"Ring topology",s:[
+"Place 4 switches in a square and connect them in a closed loop SW0→SW1→SW2→SW3→SW0 using Gi0/1–Gi0/2 ports.",
+"Attach one PC to each switch. Assign IPs 192.168.1.1–.4 / 255.255.255.0.",
+"STP blocks one link to stop a loop (amber light); this is normal.",
+"Ping all PCs. Screenshot."]},
+KM:{n:"Mesh topology",s:[
+"Place 4 switches. Connect every switch to every other: 6 links (0–1, 0–2, 0–3, 1–2, 1–3, 2–3).",
+"Attach one PC to each switch; IPs 192.168.1.1–.4 / 255.255.255.0.",
+"Wait for STP to settle, then ping all PCs. Screenshot."]},
+KE:{n:"Extended star (two switches + four PCs)",s:[
+"Place Switch0 and Switch1. Connect them (Copper Cross-Over, Gi0/1 ↔ Gi0/1).",
+"Connect PC0, PC1 to Switch0 and PC2, PC3 to Switch1 (straight-through).",
+"Assign IPs 192.168.1.1–.4 / 255.255.255.0.",
+"Ping every PC from every other PC; all must reply. Screenshot."]},
+L:{n:"Router + switch + 2 PCs with default gateway",s:[
+"Place router 2911, switch 2960, 2 PCs. Connect Router Gi0/0 ↔ Switch Gi0/1; PCs to Fa0/1 and Fa0/2.",
+"Router → CLI, type:",
+{c:"enable\nconf t\ninterface g0/0\nip address 192.168.1.1 255.255.255.0\nno shutdown\nend\nwrite memory"},
+"PC1: IP 192.168.1.10, mask 255.255.255.0, Default Gateway `192.168.1.1`. PC2: IP 192.168.1.11, same mask and gateway.",
+"Verify on the router: `show ip interface brief` (Gi0/0 up/up) and `show ip route` (C = connected).",
+"Test: ping the gateway `192.168.1.1`, then PC1 → PC2. Screenshot."]},
+M:{n:"Wireshark: capture DNS query and response",s:[
+"On the real PC clear the DNS cache: `ipconfig /flushdns`.",
+"Start Wireshark on the active interface; filter `dns`.",
+"Open a browser and visit any website, or run `nslookup www.google.com`.",
+"Stop the capture. Query packet: “Standard query … A www.google.com”, UDP destination port 53, Transaction ID, Response flag = 0.",
+"Response packet: “Standard query response”, source port 53, same Transaction ID, Response = 1, Answers section shows the IP address.",
+"Screenshot both packets and save the capture."]},
+N:{n:"Wireshark: ICMP and TCP",s:[
+"Start the capture on the real PC; filter `icmp`.",
+"Run `ping 8.8.8.8`. Open an Echo request: Type 8, Code 0, Identifier, Sequence, TTL. Echo reply: Type 0, same ID/sequence.",
+"Change the filter to `tcp` and browse a site.",
+"Find the 3-way handshake: SYN → SYN,ACK → ACK. Note ports, sequence/ack numbers, flags, window size. Optional: right-click → Follow → TCP Stream.",
+"Screenshot the ICMP and TCP packet details."]},
+N2:{n:"Network + capture TCP and UDP packets",s:[
+"Build in PT: Server-PT, switch, PC. IPs: server 192.168.1.10, PC 192.168.1.1. Server → Services: HTTP ON, DNS ON, add `www.test.com` → 192.168.1.10. Set PC’s DNS server to 192.168.1.10.",
+"Click Simulation mode (bottom right) → Edit Filters → tick HTTP, DNS, TCP, UDP, ICMP.",
+"PC → Web Browser → `http://www.test.com` → Go, then press Auto Capture/Play.",
+"Click packets in the Event List → PDU Information. DNS packets are UDP; HTTP packets are TCP. Note the Layer 4 header (ports, TCP flags).",
+"Screenshot. Alternative on a real PC: Wireshark with filters `tcp` and `udp`."]},
+NW:{n:"Wireshark: wireless traffic, IPs and protocol",s:[
+"On the real laptop start Wireshark and capture on the `Wi‑Fi` interface.",
+"Generate traffic: browse a site and ping the gateway.",
+"Stop the capture. Read the columns Source, Destination, Protocol (DNS, TCP, TLS, ICMP …).",
+"Pick a packet and note source IP, destination IP and protocol from the IPv4 section.",
+"Statistics → Conversations → IPv4 tab shows all IP pairs. Screenshot."]},
+NI:{n:"Wireshark: ping and ICMP Echo request/reply fields",s:[
+"Start the capture on the active interface; filter `icmp`.",
+"Run `ping <host IP>` (router or 8.8.8.8).",
+"Open Echo request: Type 8, Code 0, Checksum, Identifier, Sequence number, Data (32 bytes), IP TTL.",
+"Open Echo reply: Type 0, Code 0, same Identifier and Sequence; Wireshark links request and reply frames.",
+"Screenshot both packets with the fields expanded."]},
+O:{n:"DNS, Email and Web server",s:[
+"Place one Server-PT, switch, 2 PCs. Server `192.168.1.10`; PC1 `192.168.1.1`; PC2 `192.168.1.2`; set DNS server `192.168.1.10` on both PCs.",
+"DNS: Server → Services → DNS ON. Name `www.test.com`, Address `192.168.1.10` → Add.",
+"Email: Services → EMAIL → SMTP & POP3 ON, domain `test.com`; create 2 users `user1` and `user2` (password 1234).",
+"Web: Services → HTTP → HTTP ON.",
+"Test web: PC1 → Web Browser → `http://www.test.com`.",
+"Test email: configure Email on PC1/PC2 (server 192.168.1.10) and send a mail user1 → user2. Screenshot."]},
+O2:{n:"DNS server with nslookup",s:[
+"Place Server-PT, switch, PC. Server `192.168.1.10`, PC `192.168.1.1`, mask 255.255.255.0.",
+"Server → Services → DNS → ON. Name `www.mit.com`, Type A, Address `192.168.1.10` → Add.",
+"Client PC → Desktop → IP Configuration: DNS Server `192.168.1.10`.",
+"PC → Command Prompt: `nslookup www.mit.com`. Output shows the server and the resolved address 192.168.1.10.",
+"Optional: Server HTTP ON and browse `http://www.mit.com`. Screenshot."]},
+P:{n:"Install Cisco Packet Tracer (Windows)",s:[
+"Create a free Cisco Networking Academy account (netacad.com / skillsforall.com) and enroll in the free Packet Tracer course.",
+"Go to Resources → Download Packet Tracer and choose Windows 64-bit.",
+"Run the downloaded `.exe` installer → Next → accept the license agreement.",
+"Choose the install folder (default is fine) and tick “Create a desktop shortcut”.",
+"Click Install, wait, then Finish (tick Launch).",
+"First launch: sign in with your Networking Academy account.",
+"Show the main window: logical workspace, device panel, simulation mode."]}
+};
+const T=(t,m,r)=>({t,m,r});
+const S=[
+[T("Identify and place Router, Switch, Hub, Wireless Router, Server","10","A"),T("ipconfig, ping, tracert, arp -a on PC","5","B"),T("Create a LAN between two PCs using a switch","15","C")],
+[T("Capture traffic and identify layers in HTTP request","15","D"),T("Two routers with static routes","15","E")],
+[T("Create WLAN using wireless router, connect 2 laptops","15","F"),T("Identify Router, Switch, Hub, Firewall, Wireless Router and describe functions","5+10","A")],
+[T("Configure SMTP & POP3, send email PC1 to PC2","15","G"),T("Capture and analyze ARP traffic","15","H")],
+[T("ipconfig, ping, tracert, arp -a, arp -d and explain output","5+10","B"),T("Web server configuration","15","I")],
+[T("Configure DHCP on Server device","15","J"),T("Capture OSI layer data, identify layer headers","15","D")],
+[T("Star topology with one switch and 4 PCs","15","KS"),T("Create WLAN, connect 2 laptops","15","F")],
+[T("Topology with 2 PCs, switch, router; IPs, gateway, test","15","L"),T("Capture DNS traffic and analyze query/response","15","M")],
+[T("1 router, 1 switch, 2 PCs; ping end to end","15","L"),T("Capture and analyze ICMP and TCP","15","N")],
+[T("Bus topology and Ring topology","15","KB,KR"),T("Identify Router, Switch, Hub, Modem, Firewall, Wireless Router and describe","15","A")],
+[T("ipconfig, ping, tracert, arp -a and explain output","15","B"),T("Star topology and Mesh topology","15","KS,KM")],
+[T("Configure DHCP pool on router, verify on 2 PCs","15","J2"),T("Capture traffic, identify layers in HTTP request","15","D")],
+[T("Configure DNS, Email, Web server","15","O"),T("Star topology and Bus topology","15","KS,KB")],
+[T("Configure DHCP on Server device","15","J"),T("Configure WLAN, connect 2 PCs, test","15","F")],
+[T("Demonstrate installation steps of Cisco Packet Tracer","15","P"),T("Configure WLAN, connect 2 PCs, test","15","F")],
+[T("Two routers with static routes","15","E"),T("Capture DNS traffic and analyze query/response","15","M")],
+[T("ipconfig, ping, tracert, arp -a and explain output","15","B"),T("Configure WLAN, connect 2 PCs, test","15","F")],
+[T("Connect PC1 and PC2 via switch, assign IPs, test","15","C"),T("Create network and capture TCP, UDP packets","15","N2")],
+[T("Connect PC1 and PC2 via switch, assign IPs, test","15","C"),T("Identify and place Router, Switch, Hub, Wireless Router, Server; explain devices","15","A")],
+[T("Connect PC1 and PC2 via switch, assign IPs, test","15","C"),T("Capture OSI layer data; identify layers in HTTP request","15","D")],
+[T("Configure WLAN, connect 2 PCs, test","15","F"),T("1 router, 1 switch, 2 PCs; ping end to end","15","L")],
+[T("DNS server with domain name, client PC, nslookup","15","O2"),T("Connect PC1 and PC2 via switch, assign IPs, test","15","C")],
+[T("Extended star: two switches and four PCs","15","KE"),T("Router as default gateway; verify routing, ping","15","L")],
+[T("Connect PC1 and PC2 via switch, assign IPs, test","15","C"),T("Capture wireless traffic; identify IPs and protocol","15","NW")],
+[T("Star topology with one switch and 4 PCs","15","KS"),T("Ping a host and analyze ICMP Echo request/reply","15","NI")]
+];
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const fmt=s=>esc(s).replace(/`(.+?)`/g,"<code>$1</code>");
+function steps(r,id){
+ const L=[];r.s.forEach(x=>{if(typeof x==="object")L[L.length-1].c=x.c;else L.push({t:x});});
+ return L.map((x,i)=>{
+  const lab=i==0?"First":(i==L.length-1?"Finally":"Next");
+  return "<div class='step'><div class='num'>"+(i+1)+"</div><div class='body'><div class='lab'>"+lab+"</div><div class='txt'>"+fmt(x.t)+"</div>"+(x.c?"<pre>"+esc(x.c)+"</pre>":"")+"</div><input class='chk' type='checkbox' aria-label='done'></div>";
+ }).join("");
+}
+function cur(){const m=/^#s(\d+)$/.exec(location.hash);const n=m?+m[1]:1;return Math.min(25,Math.max(1,n));}
+function render(){
+ const n=cur(),o=document.getElementById("out"),tasks=S[n-1];
+ let h="<h2 style='margin:6px 0'>Slip No "+n+"</h2>";
+ h+="<div class='order'><b>Order of work:</b> "+tasks.map((t,i)=>"Q"+(i+1)).join(" → ")+". Finish one question fully (with screenshot) before starting the next. Time: about "+Math.round(100/tasks.length)+" minutes each.</div>";
+ tasks.forEach((t,i)=>{
+  t.r.split(",").forEach((k,j)=>{
+   const r=R[k];
+   h+="<div class='task'><h3>Q"+(i+1)+(t.r.includes(",")?"."+(j+1):"")+". "+esc(t.r.includes(",")?r.n:t.t)+" <span class='m'>["+t.m+" Marks]</span></h3>"+steps(r)+"</div>";
+  });
+ });
+ o.innerHTML=h;
+ o.querySelectorAll(".chk").forEach(c=>c.onchange=()=>c.closest(".step").classList.toggle("done",c.checked));
+ document.querySelectorAll("#chips a").forEach(a=>a.classList.toggle("on",a.dataset.n==n));
+ document.title="Slip "+n+" – CN Practical Guide";
+ window.scrollTo(0,0);
+}
+const c=document.getElementById("chips");
+for(let i=1;i<=25;i++){const a=document.createElement("a");a.href="#s"+i;a.textContent=i;a.dataset.n=i;c.appendChild(a);}
+document.getElementById("prev").onclick=()=>{location.hash="s"+Math.max(1,cur()-1)};
+document.getElementById("next").onclick=()=>{location.hash="s"+Math.min(25,cur()+1)};
+window.addEventListener("hashchange",render);render();
+</script>
+</body>
+</html>
